@@ -6,7 +6,10 @@ export type Link = { label: string; href: string };
 
 export const profile = {
   name: "Gio Jung",
-  tagline: { en: "Computer Vision and Machine Learning Engineer", ko: "컴퓨터 비전·머신러닝 엔지니어" },
+  tagline: {
+    en: "Computer Vision and Machine Learning Engineer",
+    ko: "컴퓨터 비전·머신러닝 엔지니어",
+  },
   oneLiner: {
     en: "I evaluate vision-language models and build multimodal ML pipelines.",
     ko: "비전-언어 모델을 평가하고, 멀티모달 ML 파이프라인을 만듭니다.",
@@ -24,13 +27,28 @@ export const profile = {
     },
   ] as L10n[],
   now: [
-    { role: { en: "Research Engineer", ko: "리서치 엔지니어" }, org: "YouDescribe Lab" },
-    { role: { en: "Co-founder & Founding Engineer", ko: "공동 창업자·파운딩 엔지니어" }, org: "Mosaic Cognition" },
+    {
+      role: { en: "Research Engineer", ko: "리서치 엔지니어" },
+      org: "YouDescribe Lab",
+    },
+    {
+      role: {
+        en: "Co-founder & Founding Engineer",
+        ko: "공동 창업자·파운딩 엔지니어",
+      },
+      org: "Mosaic Cognition",
+    },
   ] as { role: L10n; org: string }[],
   links: [
     { label: "GitHub", href: "https://github.com/GioJung97" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/gio-jung-1623b924b" },
-    { label: "Scholar", href: "https://scholar.google.com/citations?user=eGABprEAAAAJ&hl=en" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/gio-jung-1623b924b",
+    },
+    {
+      label: "Scholar",
+      href: "https://scholar.google.com/citations?user=eGABprEAAAAJ&hl=en",
+    },
     { label: "Email", href: "mailto:gio6141@gmail.com" },
     { label: "CV", href: "/pdf/Gio_Jung_Resume.pdf" },
   ] as Link[],
@@ -57,6 +75,20 @@ export const ui = {
 } satisfies Record<string, L10n>;
 
 export const news: { date: string; text: L10n }[] = [
+  {
+    date: "2026-12-15",
+    text: {
+      en: 'The paper "Localizing a Safety-Related Regression Across Configurations of a Migraine-Care LLM Application" has been accepted to ICHI 2027!',
+      ko: '논문 "Localizing a Safety-Related Regression Across Configurations of a Migraine-Care LLM Application"이 ICHI 2027에 채택(accepted)되었습니다!',
+    },
+  },
+  {
+    date: "2026-11-24",
+    text: {
+      en: 'The paper "How Do Novice Describers Edit AI Drafts? The Role of Draft Quality in Audio Description Authoring" has been accepted to IUI 2027!',
+      ko: '논문 "How Do Novice Describers Edit AI Drafts? The Role of Draft Quality in Audio Description Authoring"이 IUI 2027에 채택(accepted)되었습니다!',
+    },
+  },
   {
     date: "2026-10-23",
     text: {
@@ -108,23 +140,49 @@ export const news: { date: string; text: L10n }[] = [
   },
 ];
 
-export type Paper = { title: string; authors?: string; venue?: string; summary?: string; year?: string; links?: Link[] };
+export type Paper = {
+  title: string;
+  authors?: string;
+  venue?: string;
+  summary?: string;
+  year?: string;
+  links?: Link[];
+};
 
 const ME = "<strong>Gio Jung</strong>";
 
 export const publications: Paper[] = [
   {
-    title: "Toward Scalable Audio Description Quality Control: A Workflow for Evaluating Human and VLM Raters",
+    title:
+      "Localizing a Safety-Related Regression Across Configurations of a Migraine-Care LLM Application",
+    authors: `Hao Wang, Andrea Pope, Zhenzhen Qin, ${ME}, Jose L. Sampedro Mazon, Chengling Lv, Ilmi Yoon`,
+    venue: "ICHI 2027 (to appear)",
+    year: "2027",
+  },
+  {
+    title:
+      "How Do Novice Describers Edit AI Drafts? The Role of Draft Quality in Audio Description Authoring",
+    authors: `Lana Do, Shasta Ihorn, Charity M. Pitcher-Cooper, Sanjay Mirani, ${ME}, Zhenzhen Qin, Hyunjoo Shim, Kien T. Nguyen, Vassilis Athitsos, Ilmi Yoon`,
+    venue: "IUI 2027 (to appear)",
+    year: "2027",
+  },
+  {
+    title:
+      "Toward Scalable Audio Description Quality Control: A Workflow for Evaluating Human and VLM Raters",
     authors: `Lana Do, ${ME}, Juvenal Francisco Barajas, Andrew Taylor Scott, Alexander Mario Blum, Shasta Ihorn, Vassilis Athitsos, Ilmi Yoon`,
     venue: "ASSETS 2026",
     year: "2026",
     links: [
-      { label: "DOI", href: "https://dl.acm.org/doi/full/10.1145/3797867.3829038" },
+      {
+        label: "DOI",
+        href: "https://dl.acm.org/doi/full/10.1145/3797867.3829038",
+      },
       { label: "arXiv", href: "https://arxiv.org/abs/2602.01390" },
     ],
   },
   {
-    title: "Beyond Lexical Overlap: Validating Semantic Similarity Metrics for LLM-Based Video Caption Augmentation",
+    title:
+      "Beyond Lexical Overlap: Validating Semantic Similarity Metrics for LLM-Based Video Caption Augmentation",
     authors: `Juvenal Francisco Barajas*, ${ME}*, Manali Seth, Lana Do, Malleeswari Jagabattuni, Andrew Taylor Scott, Shasta Ihorn, Alexander Mario Blum, Vassilis Athitsos, Ilmi Yoon`,
     venue: "ICIIT 2026, Da Nang, Vietnam",
     year: "2026",
@@ -136,13 +194,19 @@ export const publications: Paper[] = [
     authors: `Alexander Mario Blum, James M. Mason, Robin C. Irey, Yukie Toyama, Yunting Liu, ${ME}, Andrew Scott, JinHo Kim, David Pearson`,
     venue: "Discourse Processes Journal",
     year: "2026",
-    links: [{ label: "DOI", href: "https://www.tandfonline.com/doi/abs/10.1080/0163853X.2026.2619824" }],
+    links: [
+      {
+        label: "DOI",
+        href: "https://www.tandfonline.com/doi/abs/10.1080/0163853X.2026.2619824",
+      },
+    ],
   },
 ];
 
 export const preprints: Paper[] = [
   {
-    title: "MOSAIC: Supporting Collaborative Storytelling and Creative Authorship for Adults with Intellectual Disabilities",
+    title:
+      "MOSAIC: Supporting Collaborative Storytelling and Creative Authorship for Adults with Intellectual Disabilities",
     summary:
       "An AI-powered tool that combines narrative scaffolding, collaborative writing, and comic creation to support accessible storytelling, used in a comic literacy course at Stanford's Cardinal Academy. Built at Mosaic Cognition.",
     authors: "Lana Do*, <strong>Gio Jung</strong>*, Alexander Mario Blum",
@@ -153,12 +217,14 @@ export const preprints: Paper[] = [
     ],
   },
   {
-    title: "Making AI Drafts Count: A Quality Threshold in Audio Description Workflows",
+    title:
+      "Making AI Drafts Count: A Quality Threshold in Audio Description Workflows",
     authors: `Lana Do, Shasta Ihorn, Charity M. Pitcher-Cooper, Sanjay Mirani, ${ME}, Hyunjoo Shim, Zhenzhen Qin, Kien T. Nguyen, Vassilis Athitsos, Ilmi Yoon`,
     links: [{ label: "arXiv", href: "https://arxiv.org/abs/2605.05348" }],
   },
   {
-    title: "ADx3: A Collaborative Workflow for High-Quality Accessible Audio Description",
+    title:
+      "ADx3: A Collaborative Workflow for High-Quality Accessible Audio Description",
     authors: `Lana Do, Shasta Ihorn, Charity Pitcher-Cooper, Juvenal Francisco Barajas, ${ME}, Xuan Duy Anh Nguyen, Sanjay Mirani, Ilmi Yoon`,
     links: [{ label: "arXiv", href: "https://arxiv.org/abs/2602.02684" }],
   },
@@ -170,7 +236,8 @@ export const preprints: Paper[] = [
 
 export const posters: Paper[] = [
   {
-    title: "ADx3: A Collaborative Workflow for High-Quality Accessible Audio Description",
+    title:
+      "ADx3: A Collaborative Workflow for High-Quality Accessible Audio Description",
     authors: `Lana Do, Shasta Ihorn, Charity Pitcher-Cooper, Juvenal Francisco Barajas, ${ME}, Xuan Duy Anh Nguyen, Sanjay Mirani, Ilmi Yoon`,
     venue: "NeurIPS 2025 Poster Presentation",
     year: "2025",
@@ -180,18 +247,30 @@ export const posters: Paper[] = [
     authors: `${ME}, Ilmi Yoon`,
     venue: "GMiS CAHSI Research Poster Competition",
     year: "2024",
-    links: [{ label: "Poster", href: "https://drive.google.com/file/d/1B2hbqAiHKpWgwQDh_sW-kZO6IcyxV2XH/view" }],
+    links: [
+      {
+        label: "Poster",
+        href: "https://drive.google.com/file/d/1B2hbqAiHKpWgwQDh_sW-kZO6IcyxV2XH/view",
+      },
+    ],
   },
 ];
 
-export type Role = { title: string; org: string; years: string; summary?: string; points?: string[] };
+export type Role = {
+  title: string;
+  org: string;
+  years: string;
+  summary?: string;
+  points?: string[];
+};
 
 export const experience: Role[] = [
   {
     title: "Founding Engineer",
     org: "Mosaic Cognition",
     years: "2026 – Present",
-    summary: "AI platform that turns user-written stories into structured comics for K-12 reading and story comprehension.",
+    summary:
+      "AI platform that turns user-written stories into structured comics for K-12 reading and story comprehension.",
     points: [
       "Orchestrated a 4-provider LLM pipeline (GPT, Claude, Gemini, Whisper), enforcing schema-typed outputs end-to-end to eliminate free-text parsing failures downstream.",
       "Built a 2-stage automated QC pipeline (local heuristics + GPT-4o-mini vision check), detecting rendering defects at ~$0.0002/check before triggering re-renders.",
@@ -214,7 +293,8 @@ export const experience: Role[] = [
     title: "SpaceTimeGPT",
     org: "NAIRR Pilot · Pittsburgh Supercomputing Center",
     years: "2025",
-    summary: "NAIRR Pilot–funded project scaling a video captioning model (TimeSformer × GPT-2).",
+    summary:
+      "NAIRR Pilot–funded project scaling a video captioning model (TimeSformer × GPT-2).",
     points: [
       "Prepared and transferred 60K+ VATEX video clips to PSC HPC clusters, preprocessing frames for efficient distributed data loading at scale.",
       "Co-trained a 400M+ parameter video captioning model across 16 NVIDIA H100 GPUs (2 nodes) using DeepSpeed Pipeline Parallelism, achieving CIDEr 63 on the VATEX benchmark.",
@@ -224,11 +304,22 @@ export const experience: Role[] = [
     title: "Software Engineering Intern",
     org: "Astro Information Security",
     years: "2025",
-    summary: "Information security startup; built internal email automation tooling.",
-    points: ["Designed an email classification MCP pipeline to process 1K+ messages with automated rule-based filtering."],
+    summary:
+      "Information security startup; built internal email automation tooling.",
+    points: [
+      "Designed an email classification MCP pipeline to process 1K+ messages with automated rule-based filtering.",
+    ],
   },
-  { title: "Tutor", org: "TASC, San Francisco State University", years: "2023 – 2025" },
-  { title: "Grader / Teaching Assistant", org: "Department of Mathematics, San Francisco State University", years: "2023 – 2025" },
+  {
+    title: "Tutor",
+    org: "TASC, San Francisco State University",
+    years: "2023 – 2025",
+  },
+  {
+    title: "Grader / Teaching Assistant",
+    org: "Department of Mathematics, San Francisco State University",
+    years: "2023 – 2025",
+  },
 ];
 
 export const education: Role[] = [
@@ -236,9 +327,15 @@ export const education: Role[] = [
     title: "Master of Science in Computer Science",
     org: "San Francisco State University",
     years: "2024 – 2025",
-    summary: 'Thesis: "Evaluation of Vision Language Models using Item Response Theory"',
+    summary:
+      'Thesis: "Evaluation of Vision Language Models using Item Response Theory"',
   },
-  { title: "Bachelor of Arts in Mathematics", org: "San Francisco State University", years: "2016 – 2023", summary: "Minor in Computer Science" },
+  {
+    title: "Bachelor of Arts in Mathematics",
+    org: "San Francisco State University",
+    years: "2016 – 2023",
+    summary: "Minor in Computer Science",
+  },
 ];
 
 export const honors: { year: string; items: string[] }[] = [
@@ -248,16 +345,55 @@ export const honors: { year: string; items: string[] }[] = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Programming & Data", items: ["Python", "SQL", "Bash", "pandas", "NumPy", "data curation", "batch inference"] },
-  { group: "ML & Multimodal Systems", items: ["PyTorch", "Hugging Face Transformers", "multimodal pipelines", "fine-tuning", "RAG", "APIs"] },
+  {
+    group: "Programming & Data",
+    items: [
+      "Python",
+      "SQL",
+      "Bash",
+      "pandas",
+      "NumPy",
+      "data curation",
+      "batch inference",
+    ],
+  },
+  {
+    group: "ML & Multimodal Systems",
+    items: [
+      "PyTorch",
+      "Hugging Face Transformers",
+      "multimodal pipelines",
+      "fine-tuning",
+      "RAG",
+      "APIs",
+    ],
+  },
   {
     group: "Evaluation & MLOps",
-    items: ["Item Response Theory (IRT)", "Kendall's tau", "BLEU", "CIDEr", "METEOR", "CLIPScore", "frame sampling", "DeepSpeed", "Weights & Biases"],
+    items: [
+      "Item Response Theory (IRT)",
+      "Kendall's tau",
+      "BLEU",
+      "CIDEr",
+      "METEOR",
+      "CLIPScore",
+      "frame sampling",
+      "DeepSpeed",
+      "Weights & Biases",
+    ],
   },
 ];
 
 export const snapshots = [
-  { file: "half_marathon_2025.jpg", alt: "SF Half Marathon 2025", caption: "Finished the 2025 San Francisco Half Marathon with friends!" },
-  { file: "biking_parkmerced.jpg", alt: "Biking at Parkmerced", caption: "Biking through Parkmerced on a sunny afternoon." },
+  {
+    file: "half_marathon_2025.jpg",
+    alt: "SF Half Marathon 2025",
+    caption: "Finished the 2025 San Francisco Half Marathon with friends!",
+  },
+  {
+    file: "biking_parkmerced.jpg",
+    alt: "Biking at Parkmerced",
+    caption: "Biking through Parkmerced on a sunny afternoon.",
+  },
   { file: "math_cup.jpg", alt: "Math mug", caption: "My favorite math mug." },
 ];
