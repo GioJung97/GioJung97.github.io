@@ -1,8 +1,8 @@
 ---
 title: "Dami"
 title_ko: "Dami"
-summary: "Offline Korean–English dictation for macOS, with Whisper running on-device"
-summary_ko: "Whisper를 기기 안에서 돌리는 macOS용 오프라인 한·영 받아쓰기 앱"
+summary: "Offline dictation for macOS in English or bilingual English, with Whisper running on-device"
+summary_ko: "Whisper를 기기 안에서 돌리는 macOS용 오프라인 받아쓰기 앱 (영어, 또는 영어와 다른 언어를 함께)"
 kind: App
 kind_ko: 앱
 year: 2026
