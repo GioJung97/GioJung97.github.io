@@ -6,7 +6,7 @@ summary_ko: "Whisper를 기기 안에서 돌리는 macOS용 오프라인 받아�
 kind: App
 kind_ko: 앱
 year: 2026
-cover: "../../assets/images/projects/dami/dami-demo-still.png"
+cover: "../../assets/images/projects/dami/dami-logo-cover.png"
 order: 7
 pinned: false
 tags:
