@@ -1,4 +1,40 @@
 ---
-import Redirect from "../../components/Redirect.astro";
+import Base from "../../layouts/Base.astro";
+import T from "../../components/T.astro";
+import Controls from "../../components/Controls.astro";
+import ProjectItem from "../../components/ProjectItem.astro";
+import { profile, ui } from "../../data/site";
+import { getSortedProjects } from "../../lib/projects";
+
+const projects = await getSortedProjects();
+
+// Group by year, newest first; projects without a year go last.
+const years = [...new Set(projects.map((p) => p.data.year))].sort((a, b) => (b ?? -1) - (a ?? -1));
+const groups = years.map((y) => ({ year: y, items: projects.filter((p) => p.data.year === y) }));
 ---
-<Redirect to="/#projects" />
+<Base title="Projects" description={`Projects by ${profile.name}.`}>
+  <div class="shell project">
+    <aside class="aside">
+      <a class="back" href="/">← {profile.name}</a>
+      <div>
+        <div class="meta">{projects.length} <T t={ui.projectCount} /></div>
+        <h1 class="title"><T t={ui.allProjects} /></h1>
+      </div>
+      <p class="lede"><T t={ui.projectsLede} /></p>
+      <Controls />
+    </aside>
+    <main>
+      <section id="projects" class="section">
+        <h2><T t={ui.projects} /></h2>
+        {groups.map((g) => (
+          <>
+            <h3 class="sub-h">{g.year ?? <T t={ui.undated} />}</h3>
+            <div class="items">
+              {g.items.map((p) => <ProjectItem project={p} detailed />)}
+            </div>
+          </>
+        ))}
+      </section>
+    </main>
+  </div>
+</Base>

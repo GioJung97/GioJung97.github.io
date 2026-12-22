@@ -220,6 +220,16 @@ main { min-width: 0; display: flex; flex-direction: column; gap: 80px; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .tags span { font-size: 11.5px; color: var(--accent); background: var(--chip); padding: 1px 9px; border-radius: 999px; }
 .item:hover .tags span { background: var(--bg); }
+.item.detailed { grid-template-columns: 160px minmax(0, 1fr); gap: 22px; }
+.item.detailed img { width: 160px; height: 120px; }
+.item.detailed p { font-size: 14.5px; }
+.more {
+  display: inline-flex; gap: 6px; align-items: center; margin-top: 14px;
+  font-size: 13px; font-weight: 500; text-decoration: none; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+.more:hover { color: var(--fg); }
 
 .row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding: 12px 0; font-size: 14.5px; }
 .row + .row { border-top: 1px solid var(--line); }
@@ -295,7 +305,8 @@ main { min-width: 0; display: flex; flex-direction: column; gap: 80px; }
 @media (max-width: 560px) {
   .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .item { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
-  .item img { width: 64px; height: 48px; }
+  .item img, .item.detailed img { width: 64px; height: 48px; }
+  .item.detailed { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
 }
 
 /* The sidebar is taller now; only pin it when the whole thing fits on screen. */
@@ -323,6 +334,8 @@ main { min-width: 0; display: flex; flex-direction: column; gap: 80px; }
 .tags span { color: var(--hue); background: color-mix(in srgb, var(--hue) 13%, var(--bg)); }
 .item:hover { background: color-mix(in srgb, var(--hue) 7%, var(--surface)); }
 .item:hover b { color: var(--hue); }
+.more { color: var(--hue); border-color: color-mix(in srgb, var(--hue) 35%, var(--line)); }
+.more:hover { border-color: var(--hue); background: color-mix(in srgb, var(--hue) 7%, var(--surface)); color: var(--hue); }
 .item:hover .tags span { background: color-mix(in srgb, var(--hue) 18%, var(--bg)); }
 .item .pin { color: var(--bg); background: var(--hue); padding: 1px 6px; border-radius: 4px; }
 

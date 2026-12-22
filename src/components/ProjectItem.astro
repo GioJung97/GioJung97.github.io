@@ -1,0 +1,24 @@
+---
+// One project row. `detailed` (used on /projects/) shows a larger cover and the project kind.
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import T from "./T.astro";
+import { ui } from "../data/site";
+
+interface Props { project: CollectionEntry<"projects">; detailed?: boolean; }
+const { project: p, detailed = false } = Astro.props;
+const w = detailed ? 240 : 176;
+---
+<a class:list={["item", { detailed }]} href={`/projects/${p.id}/`}>
+  <Image src={p.data.cover} alt="" width={w} height={(w * 3) / 4} fit="cover" loading="lazy" />
+  <div>
+    <div class="t">
+      <span>{p.data.pinned && <span class="pin"><T t={ui.pinned} /></span>}<b><T t={{ en: p.data.title, ko: p.data.title_ko }} /></b></span>
+      {detailed
+        ? <span class="yr"><T t={{ en: p.data.kind, ko: p.data.kind_ko }} /></span>
+        : p.data.year && <span class="yr">{p.data.year}</span>}
+    </div>
+    <p><T t={{ en: p.data.summary, ko: p.data.summary_ko }} /></p>
+    <div class="tags">{p.data.tags.map((t) => <span>{t}</span>)}</div>
+  </div>
+</a>

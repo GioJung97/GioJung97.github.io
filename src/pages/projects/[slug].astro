@@ -18,7 +18,7 @@ const { Content } = await render(project);
 <Base title={data.title} description={data.summary}>
   <div class="shell project">
     <aside class="aside">
-      <a class="back" href="/#projects">← {profile.name}</a>
+      <a class="back" href="/projects/">← <T t={ui.allProjects} /></a>
       <div>
         <div class="meta"><T t={{ en: data.kind, ko: data.kind_ko }} />{data.year && <> · {data.year}</>}</div>
         <h1 class="title"><T t={{ en: data.title, ko: data.title_ko }} /></h1>
